@@ -9,14 +9,14 @@ Horas estimadas al lado de cada hito. Desde M4 se reservan ~6 h/semana para post
 ---
 
 ## M0 · Preparar el terreno (~3 h) · ref. 21 dic
-- [ ] Repo en GitHub (público desde el día 1), con estos archivos
-- [ ] En GitHub: activar **secret scanning** y **push protection** (Settings → Code security)
-- [ ] Instalar `pre-commit` y el hook de `gitleaks` (`.pre-commit-config.yaml`, con la última versión estable)
-- [ ] Probar que el hook frena un commit con una clave falsa de prueba (y después borrar la prueba)
+- [x] Repo en GitHub (público desde el día 1), con estos archivos
+- [x] En GitHub: activar **secret scanning** y **push protection** (Settings → Code security)
+- [x] Instalar `pre-commit` y el hook de `gitleaks` (`.pre-commit-config.yaml`, con la última versión estable)
+- [x] Probar que el hook frena un commit con una clave falsa de prueba (y después borrar la prueba)
 - [x] Python 3.12+, entorno virtual en `backend/.venv`
 - [x] Playwright instalado con Chromium
 - [x] `pyproject.toml` con FastAPI, Playwright, Pydantic, pytest, ruff
-- [ ] `.env` creado desde `.env.example` (clave de Gemini)
+- [x] `.env` creado desde `.env.example` (clave de Gemini)
 - [x] Hola mundo: script que abre una URL con Playwright y imprime el título
 
 ✅ **Listo cuando:** `python -m auditor.hello https://ejemplo.com` imprime el título de la página.
