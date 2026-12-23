@@ -1,0 +1,11 @@
+# Runs before every commit. If gitleaks finds something that looks like a secret,
+# the commit is blocked. Never bypass with --no-verify.
+#
+# Uses the "system" hook: requires gitleaks installed locally (`brew install gitleaks`).
+# The default "gitleaks" hook compiles from source and needs Go >= 1.24.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks-system
+        pass_filenames: false  # gitleaks reads staged changes itself

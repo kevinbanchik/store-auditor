@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StoreAuditReport",
+  "type": "object",
+  "required": ["store_url", "audited_at", "status", "steps_reached", "platform", "summary", "findings", "evidence", "limitations", "disclaimer"],
+  "properties": {
+    "store_url": { "type": "string" },
+    "audited_at": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["complete", "partial", "blocked"] },
+    "steps_reached": {
+      "type": "array",
+      "items": { "enum": ["home", "product", "cart"] }
+    },
+    "platform": {
+      "type": "object",
+      "required": ["name", "confidence", "evidence_ids"],
+      "properties": {
+        "name": { "enum": ["shopify", "woocommerce", "tiendanube", "vtex", "other"] },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "evidence_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": { "$ref": "#/$defs/i18n" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "severity", "step", "title", "what_happened", "why_it_matters", "how_to_fix", "evidence_ids", "technical_detail"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "enum": ["ga4", "gtm", "meta_pixel", "errors", "platform"] },
+          "severity": { "enum": ["high", "medium", "low"] },
+          "step": { "enum": ["home", "product", "cart", "all"] },
+          "title": { "$ref": "#/$defs/i18n" },
+          "what_happened": { "$ref": "#/$defs/i18n" },
+          "why_it_matters": { "$ref": "#/$defs/i18n" },
+          "how_to_fix": { "$ref": "#/$defs/i18n" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "technical_detail": {
+            "type": "string",
+            "description": "Request, ID or exact error. Not translated."
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "step", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["request", "console", "page_error", "screenshot", "global_var"] },
+          "step": { "enum": ["home", "product", "cart"] },
+          "url": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "$ref": "#/$defs/i18n" } },
+    "disclaimer": { "$ref": "#/$defs/i18n" },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "duration_ms": { "type": "integer" },
+        "llm_calls": { "type": "integer" },
+        "tokens_in": { "type": "integer" },
+        "tokens_out": { "type": "integer" },
+        "est_cost_usd": { "type": "number" },
+        "navigation_mode": { "enum": ["heuristics", "agent", "mixed"] }
+      }
+    }
+  },
+  "$defs": {
+    "i18n": {
+      "type": "object",
+      "required": ["es", "en"],
+      "properties": {
+        "es": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    }
+  }
+}

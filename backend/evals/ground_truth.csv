@@ -1,0 +1,2 @@
+store_id,url,country,platform,has_gtm,gtm_ids,has_ga4,ga4_ids,ga4_view_item,ga4_add_to_cart,has_meta,meta_ids,meta_viewcontent,meta_addtocart,reachable_cart,notes,checked_on
+ar_01,https://example-store.com.ar,AR,tiendanube,true,GTM-XXXXXXX,true,G-XXXXXXXXXX,true,false,true,000000000000000,true,unknown,true,"EJEMPLO: borrar esta fila",2027-01-05
